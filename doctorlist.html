@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+IE:wght@100..400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="Css/doctorlist.css">
+</head>
+
+<body>
+ <!-- NAVBAR -->
+    <div class="navbar-wrapper sticky-top">
+        <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+            <div class="container-fluid px-4 px-lg-5 align-items-center gap-2">
+
+                <a class="navbar-brand" href="index.html">
+                    <img src="https://cdn-react.vezeeta.com/vezeeta-web-reactjs/jenkins-87/images/whitelogowithdotcom.png"
+                         alt="Vezeeta Logo" class="navbar-logo">
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu" aria-controls="navbarMenu"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarMenu">
+                    <ul class="navbar-nav gap-2 gap-lg-3 mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link " href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="doctorlist.html">Doctors List</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html#specialties-section">Specialties</a></li>
+                    </ul>
+                    <div id="navbarUserArea"></div>
+
+                </div>
+            </div>
+
+            <label class="ui-switch m-3 flex-shrink-0">
+                <input type="checkbox" class="dark-toggle">
+                <div class="slider"><div class="circle"></div></div>
+            </label>
+        </nav>
+    </div>
+<h2 id="d">Featured Doctors</h2>
+
+<div class="container">
+  <ul id="specialList">
+    <li data-spec="All">All Specialists</li>
+    <li data-spec="Dentist" >Dentist</li>
+    <li data-spec="Pediatrician">Pediatrician</li>
+    <li data-spec="Orthopedic">Orthopedic</li>
+    <li data-spec="Dermatologist">Dermatologist</li>
+    <li data-spec="Cardiologist">Cardiologist</li>
+    <li data-spec="Ear,Nose and Throat">Ear,Nose and Throat</li>
+    <li data-spec="Neurologist">Neurologist</li>
+    <li data-spec="Audiology">Audiology</li>
+    <li data-spec="Ophthalmology">Ophthalmology</li>
+    <li data-spec="Dietitian and Nutrition">Dietitian and Nutrition</li>
+    <li data-spec="Thoracic Surgery">Thoracic Surgery</li>
+    <li data-spec="Psychiatry">Psychiatry</li>
+  </ul>
+</div>
+
+<div class="swiper mySwiper">
+  <div class="swiper-wrapper" id="doctorList"></div>
+</div>
+ <!-- FOOTER  -->
+    <footer class="site-footer">
+        <img src="https://cdn-react.vezeeta.com/vezeeta-web-reactjs/jenkins-87/images/whitelogowithdotcom.png"
+             alt="Vezeeta" class="site-footer__logo">
+        <p class="site-footer__connect">Contact Us</p>
+        <div class="site-footer__socials">
+            <a href="https://www.linkedin.com"  target="_blank" class="site-footer__social-link site-footer__social-link--linkedin"><i class="bi bi-linkedin"></i></a>
+            <a href="https://www.twitter.com"   target="_blank" class="site-footer__social-link site-footer__social-link--twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://www.facebook.com"  target="_blank" class="site-footer__social-link site-footer__social-link--facebook"><i class="bi bi-facebook"></i></a>
+        </div>
+        <p class="site-footer__credits">
+            <span class="site-footer__dev-tag">&lt;Developed By&gt;</span>
+            <span class="site-footer__names">
+                <a href="https://www.linkedin.com/in/moataz-arafat-13a27435a/" target="_blank">Moataz</a>,
+                <a href="https://www.linkedin.com/in/mariam-momen-57057b354?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank">Mariam</a>,
+                <a href="https://www.linkedin.com/in/osama-abdel-mohsen-a7aa063a6/?isSelfProfile=true">Osama</a>,
+                <a href="mailto:dev@vezeeta.com">Mariam</a>
+            </span>
+            &lt;All rights reserved @2026&gt;
+        </p>
+    </footer>
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+<script>
+  let doctors = [
+    {rate:"4.5",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFb_FVm2b_TibAtGk-wEUeYQYrbbDFYeEqvQ&s",name:"Ahmed Mohamed",spec:"Ear,Nose and Throat",loc:"Naser City"},
+    {rate:"4.2",img:"https://i0.wp.com/dr-elmoatassem.com/wp-content/uploads/2021/02/prof-dr.ahmed-el-moatassem.jpg?fit=960%2C980&ssl=1",name:"Ahmed El-Motassem",spec:"Ophthalmology",loc:"Heliopolis, Salah Salem Street"},
+    {rate:"3.9",img:"https://cdn.prod.website-files.com/63636331bbb20712dea25871/691069815c9e3dce754691cb_%D9%86%D9%87%D8%A7%D9%84%20%D8%A7%D9%84%D8%AE%D9%88%D9%84%D9%8A.jpg",name:"Sara Mahmoud",spec:"Pediatrician",loc:"Heliopolis, Salah Salem Street"},
+    {rate:"4.8",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0ZvYUe_sTFDc7Fbo6VzxnEwS3JlPWMxTDxA&s",name:"Khaled Hassan",spec:"Orthopedic",loc:"El-Sheikh Zayed"},
+    {rate:"4.5",img:"https://images.pexels.com/photos/32254660/pexels-photo-32254660.jpeg",name:"Mona Ali",spec:"Dermatologist",loc:"Maadi, Road 9"},
+    {rate:"4.2",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0pGMNLIDUuerCVZIlbcqIhAlaLhAMbZS_6A&s",name:"Omar Youssef",spec:"Cardiologist",loc:"Heliopolis"},
+    {rate:"4.5",img:"https://www.dalilimedical.com/webp_uploads/361.webp",name:"Nour Farid",spec:"Neurologist",loc:"Nasr City, Abbas El-Akkad Street"},
+    {rate:"4.6",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDTLt54ToF7TMqKTroA8oFNWRcBSdYwGLoCg&s",name:"Hany Samir",spec:"Dentist",loc:"Dokki, Tahrir Street"},
+    {rate:"4.8",img:"https://img.saudigerman.com/wp-content/uploads/2023/05/21144756/Dr-Dahila-p.jpg",name:"Aya Mostafa",spec:"Pediatrician",loc:"Maadi, Road 9, Cairo, Egypt"},
+    {rate:"4",img:"https://d2x6aborucmd3z.cloudfront.net/Assets/Images/SelfServiceDoctors/ENTec11691771519a07/Profile/doctor-gamal-kandil-ear--nose-and-throat_20230806143937560.jpg",name:"Amr Magdy",spec:"Orthopedic",loc:"New Cairo, Fifth Settlement"},
+    {rate:"4.8",img:"https://omaninternationalhospital.com/wp-content/uploads/2025/04/Dr.-Amira-Al-Kharusi-1.jpg",name:"Reem Khalil",spec:"Audiology",loc:"Zamalek, 26th of July Street"},
+    {rate:"4.5",img:"https://images.squarespace-cdn.com/content/v1/5efa0fe78713d718e5a23e0d/1632916317271-CXWLUJSRKPNLROHEZFJB/as-salam-Dr.Shaimaa-El-kholy.png",name:"Shaimaa Elkholy",spec:"Psychiatry",loc:"Nasr City, Abbas El-Akkad Street"},
+    {rate:"4.7",img:"https://cdn-dr-images.vezeeta.com/Assets/Images/SelfServiceDoctors/ENTd97f46e4bad32cc4/Profile/150/ahmed--khalid-al-ghazawy--orthopedics_20210916120648329.jpg",name:"Ahmed Ali",spec:"Neurologist",loc:"Zamalek, 26th of July Street"},
+    {rate:"4.8",img:"https://koshofat.com/wp-content/uploads/2019/01/%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D8%A9-%D8%A8%D8%B3%D9%85%D8%A9-%D9%84%D8%A8%D9%8A%D8%A8-160x160.jpg",name:"Basma Labib",spec:"Dermatologist",loc:"Nasr City, Abbas El-Akkad Street"},
+    {rate:"4.3",img:"https://cdn-dr-images.vezeeta.com/Assets/Images/SelfServiceDoctors/ENT742cd6/Profile/150/doctor-mohamed--salah-abdelsalam-diabetes-and-endocrinology_20250305142754920.jpg",name:"Khalid Naser",spec:"Dietitian and Nutrition",loc:"6th of October City, Central District"},
+    {rate:"4.1",img:"https://doctorsstorageprod.blob.core.windows.net/424100/Profile/passport_258c077b-09ed-4c49-a91a-e36d821f86f0.jpg?sv=2017-04-17&sr=b&si=PrivatePolicy&sig=ckHPwo6bk4%2Bgp5NAoWNVaNbKvKVMbSS1DwwOXqXOK4U%3D",name:"Mahmoud Ahmed",spec:"Ear,Nose and Throat",loc:"New Cairo, Fifth Settlement, North 90 Street"},
+    {rate:"4.5",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmbEvdXVWCVFeOOTRsBvdcOCMFepSc98c_Yg&s",name:"Mahmoud Hassan",spec:"Dentist",loc:"Al Rehab City, Group 120"},
+    {rate:"4.6",img:"https://nadaraclinic.com/wp-content/uploads/2023/02/WhatsApp-Image-2023-02-12-at-2.25.59-PM-768x608.jpeg?lm=651FEFA7",name:"Dalia Azzat",spec:"Audiology",loc:"Nasr City, Abbas El-Akkad Street"},
+    {rate:"4.7",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAzUD1rw2ozhly0YvfDieaBlL6ouBPX4123A&s",name:"Hoda Mahmoud",spec:"Thoracic Surgery",loc:"Dokki, Tahrir Street"},
+    {rate:"4.8",img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0Y1m_H9HMfK9EPxygpIBRIHA-4xDnfHRP1g&s",name:"Amar Nasar",spec:"Ophthalmology",loc:"Maadi, Road 9"}
+  ];
+
+  let doctorList = document.getElementById("doctorList");
+
+doctors.forEach(doc => {
+  doctorList.innerHTML += `
+    <div class="swiper-slide card" 
+      data-spec="${doc.spec}"
+      onclick="goToProfile('${doc.img}', '${doc.name.replace(/'/g, "\\'")}', '${doc.spec}', '${doc.loc}', '${doc.rate}')"
+    >
+        <div class="rating">
+          <i class="fa-solid fa-star"></i> ${doc.rate}
+        </div>
+
+        <img src="${doc.img}" alt="${doc.name}"> 
+        <div class="name">
+          <h3>${doc.name}</h3>
+        </div>
+        <p>${doc.spec}</p>
+        <div class="location">
+          <b><i class="fa-solid fa-location-dot"></i> ${doc.loc}</b>
+        </div>
+      </div>
+    `;
+});
+  const swiper = new Swiper(".mySwiper", {
+    slidesPerView:"auto",
+    slidesPerGroup:5,
+    grid: { rows: 2 ,fill:"row"},
+    spaceBetween: 20,
+    autoplay:{
+      delay:2500,
+      disableOnInteraction:false,
+    },
+    loop:false,
+  });
+
+  function goToProfile(img, name, spec, loc, rate){
+    window.location.href =
+    `profile.html?name=${encodeURIComponent(name)}&spec=${encodeURIComponent(spec)}&loc=${encodeURIComponent(loc)}&img=${encodeURIComponent(img)}&rate=${rate}`;
+  }
+
+  let specialItems = document.querySelectorAll('#specialList li');
+
+  specialItems.forEach(item => {
+    item.addEventListener('click', () => {
+      specialItems.forEach(i => i.classList.remove('active'));
+      item.classList.add('active');
+
+      let selectedSpec = item.getAttribute('data-spec');
+      filterDoctors(selectedSpec);
+    });
+  });
+
+  function filterDoctors(spec) {
+    let cards = document.querySelectorAll('.swiper-slide.card');
+
+    cards.forEach(card => {
+      let cardSpec = card.getAttribute('data-spec');
+
+      if (spec === "All" || cardSpec === spec) {
+        card.style.display = "flex";
+      } else {
+        card.style.display = "none";
+      }
+    });
+
+    if (spec === "All") {
+      swiper.enable();
+      swiper.autoplay.start();
+    } else {
+      swiper.autoplay.stop();
+      swiper.disable(); 
+    }
+
+    swiper.update();
+  }
+
+</script>
+<script>
+function updateNavbarUser() {
+    const user = localStorage.getItem('loggedInUser');
+    const navArea = document.getElementById('navbarUserArea');
+    if (!navArea) return;
+
+    if (user) {
+        const initial   = user.charAt(0).toUpperCase();
+        const firstName = user.split(' ')[0];
+        navArea.innerHTML = `
+            <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+                <div style="width:36px;height:36px;border-radius:50%;background:white;
+                            color:#0B65C3;font-weight:700;font-size:15px;
+                            display:flex;align-items:center;justify-content:center;
+                            border:2px solid #0B65C3;flex-shrink:0;">
+                    ${initial}
+                </div>
+                <span style="color:white;font-weight:500;font-size:14px;">${firstName}</span>
+                <button onclick="logoutUser()"
+                    style="background:transparent;color:white;border:1.5px solid white;
+                           border-radius:20px;padding:5px 14px;font-size:13px;
+                           cursor:pointer;white-space:nowrap;">
+                    Logout
+                </button>
+            </div>`;
+    } else {
+        navArea.innerHTML = `
+            <a href="index .html" 
+               class="btn-primary-custom navbar-signup-btn rounded-pill mt-3 mt-lg-0">
+                Sign up
+            </a>`;
+    }
+}
+
+function logoutUser() {
+    localStorage.removeItem('loggedInUser');
+    location.reload();
+}
+
+updateNavbarUser();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="JS/DarkMode.js"></script>
+</body>
+</html>

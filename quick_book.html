@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Appointment</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playwrite+IE:wght@100..400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* RESET*/
+*, *::before, *::after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fa;
+    animation: pageFadeIn 0.5s ease both;
+}
+
+@keyframes pageFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* SHARED BUTTON */
+.btn-primary-custom {
+    display: inline-block;
+    background-color: #0B65C3;
+    color: white !important;
+    border: 2px solid white;
+    border-radius: 25px;
+    padding: 8px 24px;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    transition: 0.3s ease-in-out all;
+    cursor: pointer;
+}
+.btn-primary-custom:hover {
+    background: transparent;
+    color: #0B65C3 !important;
+    border-color: #0B65C3;
+}
+
+/* NAVBAR*/
+.navbar-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    font-size: 18px;
+}
+.navbar-logo {
+    max-height: 40px;
+    width: auto;
+}
+.navbar-signup-btn {
+    white-space: nowrap;
+}
+
+/* DARK MODE TOGGLE */
+.ui-switch {
+    --switch-bg: rgb(135, 150, 165);
+    --switch-width: 48px;
+    --switch-height: 20px;
+    --circle-diameter: 32px;
+    --circle-bg: rgb(0, 56, 146);
+    --circle-inset: calc((var(--circle-diameter) - var(--switch-height)) / 2);
+}
+.ui-switch input { display: none; }
+.slider {
+    width: var(--switch-width);
+    height: var(--switch-height);
+    background: var(--switch-bg);
+    border-radius: 999px;
+    position: relative;
+    cursor: pointer;
+}
+.slider .circle {
+    top: calc(var(--circle-inset) * -1);
+    left: 0;
+    width: var(--circle-diameter);
+    height: var(--circle-diameter);
+    position: absolute;
+    background: var(--circle-bg);
+    border-radius: inherit;
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjAiIHdpZHRoPSIyMCIgdmlld0JveD0iMCAwIDIwIDIwIj4KICAgIDxwYXRoIGZpbGw9IiNmZmYiCiAgICAgICAgZD0iTTkuMzA1IDEuNjY3VjMuNzVoMS4zODlWMS42NjdoLTEuMzl6bS00LjcwNyAxLjk1bC0uOTgyLjk4Mkw1LjA5IDYuMDcybC45ODItLjk4Mi0xLjQ3My0xLjQ3M3ptMTAuODAyIDBMMTMuOTI3IDUuMDlsLjk4Mi45ODIgMS40NzMtMS40NzMtLjk4Mi0uOTgyek0xMCA1LjEzOWE0Ljg3MiA0Ljg3MiAwIDAwLTQuODYyIDQuODZBNC44NzIgNC44NzIgMCAwMDEwIDE0Ljg2MiA0Ljg3MiA0Ljg3MiAwIDAwMTQuODYgMTAgNC44NzIgNC44NzIgMCAwMDEwIDUuMTM5em0wIDEuMzg5QTMuNDYyIDMuNDYyIDAgMDExMy40NzEgMTBhMy40NjIgMy40NjIgMCAwMS0zLjQ3MyAzLjQ3MkEzLjQ2MiAzLjQ2MiAwIDAxNi41MjcgMTAgMy40NjIgMy40NjIgMCAwMTEwIDYuNTI4ek0xLjY2NSA5LjMwNXYxLjM5aDIuMDgzdi0xLjM5SDEuNjY2em0xNC41ODMgMHYxLjM5aDIuMDg0di0xLjM5aC0yLjA4NHpNNS4wOSAxMy45MjhMMy42MTYgMTUuNGwuOTgyLjk4MiAxLjQ3My0xLjQ3My0uOTgyLS45ODJ6bTkuODIgMGwtLjk4Mi45ODIgMS40NzMgMS40NzMuOTgyLS45ODItMS40NzMtMS40NzN6TTkuMzA1IDE2LjI1djIuMDgzaDEuMzg5VjE2LjI1aC0xLjM5eiIgLz4KPC9zdmc+");
+    background-repeat: no-repeat;
+    background-position: center center;
+    transition: left 150ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+.slider .circle::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.75);
+    border-radius: inherit;
+    transition: all 500ms;
+    opacity: 0;
+}
+.ui-switch input:checked + .slider .circle {
+    left: calc(100% - var(--circle-diameter));
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGhlaWdodD0iMjAiIHdpZHRoPSIyMCIgdmlld0JveD0iMCAwIDIwIDIwIj4KICAgIDxwYXRoIGZpbGw9IiNmZmYiCiAgICAgICAgZD0iTTQuMiAyLjVsLS43IDEuOC0xLjguNyAxLjguNy43IDEuOC42LTEuOEw2LjcgNWwtMS45LS43LS42LTEuOHptMTUgOC4zYTYuNyA2LjcgMCAxMS02LjYtNi42IDUuOCA1LjggMCAwMDYuNiA2LjZ6IiAvPgo8L3N2Zz4=");
+}
+.ui-switch input:active + .slider .circle::before { transition: 0s; opacity: 1; width: 0; height: 0; }
+
+/* DARK MODE*/
+body.dark-mode {
+    --dm-bg:           #0d1117;
+    --dm-surface:      #161b22;
+    --dm-surface-2:    #1f2937;
+    --dm-border:       #30363d;
+    --dm-text:         #c9d1d9;
+    --dm-text-muted:   #8b949e;
+    --dm-accent:       #58a6ff;
+    --dm-accent-glow:  rgba(88, 166, 255, 0.15);
+    --dm-red:          #ff7b72;
+    --dm-green:        #56d364;
+
+    background-color: var(--dm-bg);
+    color: var(--dm-text);
+}
+
+/* Navbar – dark mode */
+body.dark-mode .navbar.bg-primary {
+    background-color: #161b22 !important;
+    border-bottom: 1px solid var(--dm-border);
+}
+body.dark-mode .navbar .nav-link,
+body.dark-mode .navbar .navbar-brand { color: var(--dm-text) !important; }
+body.dark-mode .navbar .nav-link:hover { color: var(--dm-accent) !important; }
+body.dark-mode .btn-primary-custom {
+    background-color: var(--dm-accent);
+    border-color: var(--dm-accent);
+    color: #0d1117 !important;
+}
+body.dark-mode .btn-primary-custom:hover {
+    background: transparent;
+    color: var(--dm-accent) !important;
+    border-color: var(--dm-accent);
+}
+
+/* Page content – dark mode */
+body.dark-mode .doctor-box,
+body.dark-mode .form-box-booking {
+    background-color: var(--dm-surface);
+    border: 1px solid var(--dm-border);
+    color: var(--dm-text);
+}
+body.dark-mode .top { border-bottom-color: var(--dm-border); }
+body.dark-mode .info h2 { color: var(--dm-accent); }
+body.dark-mode .info p  { color: var(--dm-text-muted); }
+body.dark-mode .badge-item {
+    background: var(--dm-accent-glow);
+    color: var(--dm-accent);
+}
+body.dark-mode .booking-title { color: var(--dm-text); }
+body.dark-mode label { color: var(--dm-text-muted); }
+body.dark-mode input,
+body.dark-mode select {
+    background: var(--dm-surface-2);
+    border-color: var(--dm-border);
+    color: var(--dm-text);
+}
+body.dark-mode input:focus,
+body.dark-mode select:focus {
+    border-color: var(--dm-accent);
+    box-shadow: 0 0 0 4px var(--dm-accent-glow);
+}
+body.dark-mode .note {
+    background: rgba(139, 148, 158, 0.1);
+    color: var(--dm-text-muted);
+}
+body.dark-mode .back { color: var(--dm-accent); }
+
+/* Footer – dark mode */
+body.dark-mode .site-footer {
+    background-color: var(--dm-surface);
+    border-top: 1px solid var(--dm-border);
+}
+body.dark-mode .site-footer__connect { color: var(--dm-text-muted); }
+body.dark-mode .site-footer__credits { color: var(--dm-text-muted); }
+body.dark-mode .site-footer__names a { color: var(--dm-accent); }
+body.dark-mode .site-footer__social-link { color: var(--dm-text-muted); }
+body.dark-mode .site-footer__social-link:hover { color: var(--dm-accent); }
+
+/* NOTIFICATION MESSAGE */
+.msg {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #ff4d4f;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.2);
+    font-size: 15px;
+    display: none;
+    z-index: 9999;
+    animation: slide 0.3s ease;
+}
+.msg.success { background: #28a745; }
+@keyframes slide {
+    from { transform: translateY(-20px); opacity: 0; }
+    to   { transform: translateY(0);     opacity: 1; }
+}
+
+/* PAGE CONTENT */
+.page-content {
+    width: 92%;
+    max-width: 1100px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 25px;
+    align-items: start;
+}
+/* Doctor Box */
+.doctor-box {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.08);
+}
+.top {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+.image {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #eaf3ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.info h2 {
+    font-size: 24px;
+    color: #0070cd;
+    margin-bottom: 6px;
+}
+.info p {
+    color: #666;
+    margin: 4px 0;
+    font-size: 15px;
+}
+.badges {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.badge-item {
+    background: #f1f8ff;
+    color: #0070cd;
+    padding: 8px 12px;
+    border-radius: 30px;
+    font-size: 14px;
+}
+
+/* Booking Form Box */
+.form-box-booking {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.08);
+}
+.booking-title {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #222;
+}
+.input-group-field {
+    margin-bottom: 16px;
+}
+.input-group-field label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #444;
+}
+.input-group-field input,
+.input-group-field select {
+    width: 100%;
+    height: 48px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 0 15px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+.input-group-field input:focus,
+.input-group-field select:focus {
+    border-color: #0070cd;
+    box-shadow: 0 0 0 4px rgba(0,112,205,.12);
+    outline: none;
+}
+.confirm-btn {
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 10px;
+    background: #e60023;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: .3s;
+}
+.confirm-btn:hover { background: #c5001e; }
+.back {
+    display: block;
+    margin-top: 16px;
+    text-align: center;
+    color: #0070cd;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.back:hover { text-decoration: underline; }
+.note {
+    margin-top: 18px;
+    background: #fff7e6;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #8a6d3b;
+}
+
+/* FOOTER*/
+.site-footer {
+    background-color: rgb(13, 110, 253);
+    padding: 30px 20px;
+    text-align: center;
+    margin-top: 60px;
+}
+.site-footer__logo {
+    max-height: 50px;
+    width: auto;
+    margin-bottom: 12px;
+}
+.site-footer__connect {
+    color: #fff;
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+.site-footer__socials {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 16px;
+}
+.site-footer__social-link {
+    font-size: 26px;
+    transition: 0.3s ease;
+    color: #fff;
+}
+.site-footer__social-link--linkedin:hover { color: #cce0ff; }
+.site-footer__social-link--twitter:hover  { color: #000; }
+.site-footer__social-link--facebook:hover { color: #d0e8ff; }
+.site-footer__credits {
+    color: #e0efff;
+    font-size: 13px;
+}
+.site-footer__dev-tag { opacity: 0.7; margin-right: 6px; }
+.site-footer__names a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    padding: 2px 4px;
+    transition: 0.3s ease all;
+        text-decoration: none;
+}
+.site-footer__names a:hover {
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    text-decoration: none;
+}
+/* 
+   PAGE TRANSITION
+    */
+.page-transition-overlay {
+    position: fixed;
+    inset: 0;
+    background: #0a0f1e;
+    z-index: 9999;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+.page-transition-overlay.active { opacity: 1; pointer-events: all; }
+
+/* RESPONSIVE*/
+@media (max-width: 900px) {
+    .page-content { grid-template-columns: 1fr; }
+}
+@media (max-width: 576px) {
+    .page-content { width: 96%; margin: 20px auto; }
+    .info h2 { font-size: 18px; }
+    .image { width: 75px; height: 75px; }
+}
+</style>
+</head>
+
+<body>
+
+    <div class="navbar-wrapper sticky-top">
+        <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+            <div class="container-fluid px-4 px-lg-5 align-items-center gap-2">
+
+                <a class="navbar-brand" href="index.html">
+                    <img src="https://cdn-react.vezeeta.com/vezeeta-web-reactjs/jenkins-87/images/whitelogowithdotcom.png"
+                         alt="Vezeeta Logo" class="navbar-logo">
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu" aria-controls="navbarMenu"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarMenu">
+                    <ul class="navbar-nav gap-2 gap-lg-3 mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link " href="doctorlist.html">Doctors List</a></li>
+                        <li class="nav-item"><a class="nav-link" href="index.html#specialties-section">Specialties</a></li>
+                    </ul>
+                  <div id="navbarUserArea"></div>
+
+                </div>
+            </div>
+
+            <!-- Dark Mode Toggle -->
+            <label class="ui-switch m-3 flex-shrink-0">
+                <input type="checkbox" class="dark-toggle">
+                <div class="slider"><div class="circle"></div></div>
+            </label>
+        </nav>
+    </div>
+    <!-- ============ -->
+
+    <div id="msg" class="msg"></div>
+
+    <!-- PAGE CONTENT -->
+    <div class="page-content">
+
+        <!-- Doctor Info -->
+        <div class="doctor-box">
+            <div class="top">
+                <div class="image">
+                    <img src="images/dr.jpg" alt="Doctor profile">
+                </div>
+                <div class="info">
+                    <h2>Dr. Ahmed El-Motassem</h2>
+                    <p>Dermatology Consultant</p>
+                    <p>Cairo - Egypt</p>
+                    <p>Consultation Fee: 350 EGP</p>
+                </div>
+            </div>
+            <div class="badges">
+                <div class="badge-item">⭐ 4.2 Rating</div>
+                <div class="badge-item">🩺 +500 Patients</div>
+                <div class="badge-item">📍 Available Today</div>
+            </div>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="form-box-booking">
+            <form onsubmit="bookNow(); return false;">
+                <div class="booking-title">Quick Check
+</div>
+
+                <div class="input-group-field">
+                    <label>Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your full name">
+                </div>
+                <div class="input-group-field">
+                    <label>Phone Number</label>
+                    <input type="text" id="phone" placeholder="01xxxxxxxxx">
+                </div>
+                <div class="input-group-field">
+                    <label>Date</label>
+                    <input type="date" id="date">
+                </div>
+                <div class="input-group-field">
+                    <label>Time</label>
+                    <select id="time">
+                        <option value="" disabled selected>Choose Time</option>
+                        <option>05:00 PM</option>
+                        <option>06:00 PM</option>
+                        <option>07:00 PM</option>
+                        <option>08:00 PM</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="confirm-btn">Confirm Quick Booking</button>
+            </form>
+            <a href="doctorlist.html" class="back">Back to Doctors</a>
+            <div class="note">
+                Please arrive 10 minutes before your appointment time.
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <img src="https://cdn-react.vezeeta.com/vezeeta-web-reactjs/jenkins-87/images/whitelogowithdotcom.png"
+             alt="Vezeeta" class="site-footer__logo">
+        <p class="site-footer__connect">Contact Us</p>
+        <div class="site-footer__socials">
+            <a href="https://www.linkedin.com"  target="_blank" class="site-footer__social-link site-footer__social-link--linkedin"><i class="bi bi-linkedin"></i></a>
+            <a href="https://www.twitter.com"   target="_blank" class="site-footer__social-link site-footer__social-link--twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://www.facebook.com"  target="_blank" class="site-footer__social-link site-footer__social-link--facebook"><i class="bi bi-facebook"></i></a>
+        </div>
+        <p class="site-footer__credits">
+            <span class="site-footer__dev-tag">&lt;Developed By&gt;</span>
+            <span class="site-footer__names">
+                <a href="https://www.linkedin.com/in/moataz-arafat-13a27435a/" target="_blank">Moataz</a>,
+                <a href="https://www.linkedin.com/in/mariam-momen-57057b354?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank">Mariam</a>,
+                <a href="https://www.linkedin.com/in/osama-abdel-mohsen-a7aa063a6/?isSelfProfile=true">Osama</a>,
+                <a href="mailto:dev@vezeeta.com">Mariam</a>
+            </span>
+            &lt;All rights reserved @2026&gt;
+        </p>
+    </footer>
+
+    <div class="page-transition-overlay"></div>
+    <script src="JS/DarkMode.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+
+        /* ── Notification ── */
+        function showMsg(text, type = "error") {
+            let msg = document.getElementById("msg");
+            msg.innerText = text;
+            msg.className = "msg " + type;
+            msg.style.display = "block";
+            setTimeout(() => { msg.style.display = "none"; }, 3000);
+        }
+
+        /* ── Booking Logic ── */
+        function bookNow() {
+            let name  = document.getElementById("name").value.trim();
+            let phone = document.getElementById("phone").value.trim();
+            let date  = document.getElementById("date").value;
+            let time  = document.getElementById("time").value;
+
+            if (name === "" || phone === "" || date === "" || time === "") {
+                showMsg("⚠️ Please complete all fields", "error");
+                return;
+            }
+            if (phone.length !== 11) {
+                showMsg("⚠️ Invalid phone number", "error");
+                return;
+            }
+
+            showMsg("✅ Booking successful", "success");
+
+            setTimeout(() => {
+                window.location.href =
+                    "success.html?name=" + encodeURIComponent(name) +
+                    "&date=" + encodeURIComponent(date) +
+                    "&time=" + encodeURIComponent(time);
+            }, 1500);
+        }
+
+        document.querySelectorAll('a[href]').forEach(link => {
+            const href = link.getAttribute('href');
+            if (!href || href.startsWith('#') || href.startsWith('mailto') || href.startsWith('http')) return;
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                const overlay = document.querySelector('.page-transition-overlay');
+                overlay.classList.add('active');
+                setTimeout(() => { window.location.href = href; }, 500);
+            });
+        });
+    </script>
+<script>
+function updateNavbarUser() {
+    const user = localStorage.getItem('loggedInUser');
+    const navArea = document.getElementById('navbarUserArea');
+    if (!navArea) return;
+
+    if (user) {
+        const initial   = user.charAt(0).toUpperCase();
+        const firstName = user.split(' ')[0];
+        navArea.innerHTML = `
+            <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+                <div style="width:36px;height:36px;border-radius:50%;background:white;
+                            color:#0B65C3;font-weight:700;font-size:15px;
+                            display:flex;align-items:center;justify-content:center;
+                            border:2px solid #0B65C3;flex-shrink:0;">
+                    ${initial}
+                </div>
+                <span style="color:white;font-weight:500;font-size:14px;">${firstName}</span>
+                <button onclick="logoutUser()"
+                    style="background:transparent;color:white;border:1.5px solid white;
+                           border-radius:20px;padding:5px 14px;font-size:13px;
+                           cursor:pointer;white-space:nowrap;">
+                    Logout
+                </button>
+            </div>`;
+    } else {
+        navArea.innerHTML = `
+            <a href="index.html" 
+               class="btn-primary-custom navbar-signup-btn rounded-pill mt-3 mt-lg-0">
+                Sign up
+            </a>`;
+    }
+}
+
+function logoutUser() {
+    localStorage.removeItem('loggedInUser');
+    location.reload();
+}
+
+updateNavbarUser();
+</script>
+</body>
+</html>

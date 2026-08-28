@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vezeeta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playwrite+IE:wght@100..400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="Css/Homepage.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar-wrapper sticky-top">
+        <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+            <div class="container-fluid px-4 px-lg-5 align-items-center gap-2">
+
+                <a class="navbar-brand" href="index.html">
+                    <img src="https://cdn-react.vezeeta.com/vezeeta-web-reactjs/jenkins-87/images/whitelogowithdotcom.png"
+                         alt="Vezeeta Logo" class="navbar-logo">
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu" aria-controls="navbarMenu"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarMenu">
+                    <ul class="navbar-nav gap-2 gap-lg-3 mx-auto mb-2 mb-lg-0 ">
+                        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="doctorlist.html">Doctors List</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#specialties-section">Specialties</a></li>
+                    </ul>
+
+                    <div id="navbarUserArea"></div>
+
+                </div>
+            </div>
+
+            <label class="ui-switch m-3 flex-shrink-0">
+                <input type="checkbox" class="dark-toggle">
+                <div class="slider"><div class="circle"></div></div>
+            </label>
+        </nav>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <a class="hero-title" href="index.html">Vezeeta</a>
+            <hr class="hero-divider">
+            <p class="hero-tagline">"Your Health, Our Mission."</p>
+            <div class="hero-actions">
+                <a href="#" id="heroSignupBtn" class="btn-primary-custom rounded-pill">Sign up</a>
+                <a href="doctorlist.html" class="btn btn-outline-light rounded-pill px-4">Doctors List</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS BANNER -->
+    <div class="stats-banner">
+        <div class="container">
+            <div class="stats-banner__inner">
+                <div class="stats-banner__item">
+                    <span class="stats-banner__number">20+</span>
+                    <span class="stats-banner__label">Doctors</span>
+                </div>
+                <div class="stats-banner__divider"></div>
+                <div class="stats-banner__item">
+                    <span class="stats-banner__number">25+</span>
+                    <span class="stats-banner__label">Specialties</span>
+                </div>
+                <div class="stats-banner__divider"></div>
+                <div class="stats-banner__item">
+                    <span class="stats-banner__number">99%</span>
+                    <span class="stats-banner__label">Satisfaction</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section class="services-section" id="services-section">
+        <div class="container">
+            <h2 class="services-section__title">"Why We Are Different"</h2>
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="service-card">
+                        <div class="service-card__icon">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+                        <h5 class="service-card__title">Top Doctors</h5>
+                        <p class="service-card__text">Only the Best Doctors. We carefully select the most qualified and experienced doctors across all specialties, so you always get the best care possible.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-12">
+                    <div class="service-card">
+                        <div class="service-card__icon">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <h5 class="service-card__title">Easy Booking</h5>
+                        <p class="service-card__text">Book in Just a Few Clicks. No calls, no waiting — simply search, pick your doctor, choose your time, and confirm your appointment instantly for free.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-12 mx-auto">
+                    <div class="service-card">
+                        <div class="service-card__icon">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <h5 class="service-card__title">A Platform You Can Trust</h5>
+                        <p class="service-card__text">Your Health is in Safe Hands. Thousands of patients trust Vezeeta every day. Real reviews, verified doctors, and a secure platform built with your health in mind.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIALTIES -->
+    <section class="specialties-section" id="specialties-section">
+        <div class="container">
+            <h2 class="specialties-section__title">Our Specialties</h2>
+            <div class="row g-3 justify-content-center">
+
+                <div class="col-lg-4 col-md-3 col-6">
+                    <div class="specialty-card specialty-card--red wow fadeInLeftBig">
+                            <i class="fa-solid fa-person-pregnant specialty-card__icon text-danger"></i>
+                            <h5 class="specialty-card__name">نساء و توليد</h5>
+                            <p class="specialty-card__en">Gynaecologist</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-3 col-6">
+                    <div class="specialty-card specialty-card--blue wow fadeInDownBig">
+                            <i class="fa-solid fa-stethoscope specialty-card__icon text-primary"></i>
+                            <h5 class="specialty-card__name">الباطنة</h5>
+                            <p class="specialty-card__en">Internist</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-3 col-6">
+                    <div class="specialty-card specialty-card--green wow fadeInRightBig">
+                            <i class="fa-solid fa-brain specialty-card__icon" style="color:green"></i>
+                            <h5 class="specialty-card__name">جراحة المخ</h5>
+                            <p class="specialty-card__en">Neurosurgeon</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-3 col-6">
+                    <div class="specialty-card specialty-card--green wow fadeInLeftBig">
+                            <i class="fa-solid fa-tooth specialty-card__icon" style="color:green"></i>
+                            <h5 class="specialty-card__name">اسنان</h5>
+                            <p class="specialty-card__en">Dentistry</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-3 col-6">
+                    <div class="specialty-card specialty-card--red wow fadeInDownBig">
+                            <i class="fa-solid fa-droplet specialty-card__icon text-danger"></i>
+                            <h5 class="specialty-card__name">امراض دم</h5>
+                            <p class="specialty-card__en">Hematologist</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-3 col-6">
+                    <div class="specialty-card specialty-card--blue wow fadeInRightBig">
+                            <i class="fa-solid fa-glasses specialty-card__icon text-primary"></i>
+                            <h5 class="specialty-card__name">بصريات</h5>
+                            <p class="specialty-card__en">Optics Doctor</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-3 col-6">
+                    <div class="specialty-card specialty-card--blue wow fadeInLeftBig">
+                            <i class="fa-solid fa-droplet specialty-card__icon text-primary"></i>
+                            <h5 class="specialty-card__name">المسالك البولية</h5>
+                            <p class="specialty-card__en">Urology</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-3 col-6">
+                    <div class="specialty-card specialty-card--green wow fadeInUpBig">
+                            <i class="fa-solid fa-lungs specialty-card__icon" style="color:green"></i>
+                            <h5 class="specialty-card__name">امراض صدرية</h5>
+                            <p class="specialty-card__en">Pulmonologist</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-3 col-6">
+                    <div class="specialty-card specialty-card--red wow fadeInRightBig">
+                            <i class="fa-solid fa-heart specialty-card__icon text-danger"></i>
+                            <h5 class="specialty-card__name">امراض القلب</h5>
+                            <p class="specialty-card__en">Cardiologist</p>
+                        
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-3 col-6">
+                    <div class="specialty-card specialty-card--green wow fadeInRightBig">
+                       
+                            <i class="fa-solid fa-bone specialty-card__icon" style="color:green"></i>
+                            <h5 class="specialty-card__name">جراحة العظام</h5>
+                            <p class="specialty-card__en">Orthopedist</p>
+                        
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-3 col-6">
+                    <div class="specialty-card specialty-card--red wow fadeInLeftBig">
+                            <i class="fa-solid fa-wand-magic-sparkles specialty-card__icon text-danger"></i>
+                            <h5 class="specialty-card__name">جراحة تجميل</h5>
+                            <p class="specialty-card__en">Plastic Surgery</p>
+                    </div>
+                </div>
+
+                
+
+                <div class="col-lg-4 col-md-3 col-6">
+                    <div class="specialty-card specialty-card--blue wow fadeInUpBig">
+                     
+                            <i class="fa-solid fa-eye specialty-card__icon text-primary"></i>
+                            <h5 class="specialty-card__name">عيون و رمد</h5>
+                            <p class="specialty-card__en">Ophthalmologist</p>
+                       
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <img src="https://cdn-react.vezeeta.com/vezeeta-web-reactjs/jenkins-87/images/whitelogowithdotcom.png"
+             alt="Vezeeta" class="site-footer__logo">
+        <p class="site-footer__connect">Contact Us</p>
+        <div class="site-footer__socials">
+            <a href="https://www.linkedin.com"  target="_blank" class="site-footer__social-link site-footer__social-link--linkedin"><i class="bi bi-linkedin"></i></a>
+            <a href="https://www.twitter.com"   target="_blank" class="site-footer__social-link site-footer__social-link--twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="https://www.facebook.com"  target="_blank" class="site-footer__social-link site-footer__social-link--facebook"><i class="bi bi-facebook"></i></a>
+        </div>
+        <p class="site-footer__credits">
+            <span class="site-footer__dev-tag">&lt;Developed By&gt;</span>
+            <span class="site-footer__names">
+                <a href="https://www.linkedin.com/in/moataz-arafat-13a27435a/" target="_blank">Moataz</a>,
+                <a href="https://www.linkedin.com/in/mariam-momen-57057b354?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app" target="_blank">Mariam</a>,
+                <a href="https://www.linkedin.com/in/osama-abdel-mohsen-a7aa063a6/?isSelfProfile=true">Osama</a>,
+                <a href="https://www.linkedin.com/in/mariem-elsamman-ab6012355?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">Mariam</a>
+            </span>
+            &lt;All rights reserved @2026&gt;
+        </p>
+    </footer>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="signupModal">
+        <div class="modal-card">
+            <button class="modal-close" id="closeModalBtn">✕</button>
+            <div class="form-box">
+                <form class="form" onsubmit="return false;">
+                    <span class="title">Sign up</span>
+                    <span class="subtitle">Create a free account with your email.</span>
+                    <div class="form-container">
+                        <input type="text"     class="input" placeholder="Full Name"   required>
+                        <input type="text"     class="input" placeholder="Phone"       required maxlength="11">
+                        <input type="date"     class="input" placeholder="Birth date"  required>
+                        <input type="email"    class="input" placeholder="Email"       required>
+                        <input type="password" class="input" placeholder="Password"    required>
+                    </div>
+                    <button type="submit">Sign up</button>
+                </form>
+                <div class="form-section">
+                    <p>Have an account? <a href="#">Log in</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE TRANSITION OVERLAY -->
+    <div class="page-transition-overlay"></div>
+
+    <script src="https://unpkg.com/i18next@23.4.6/i18next.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+    <script>new WOW().init();</script>
+    <script src="JS/DarkMode.js"></script>
+    <script src="JS/Homepage.js"></script>
+</body>
+</html>
